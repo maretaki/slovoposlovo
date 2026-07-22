@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="game-card">
+    <h1>REČI & BODOVI 🕹️</h1>
+
+    <div class="stats-bar">
+        <div class="stat-item">POENI: <span>{{ current_user.high_score }}</span></div>
+        <div class="stat-item">BILANS: <span class="money-badge">{{ rsd_iznos }} RSD</span></div>
+        <div class="stat-item">ŽIVOTI: <span>{{ '❤️' * zivoti }}</span></div>
+    </div>
+
+    <div class="hint-box">
+        💡 TRAG: <strong>{{ trag }}</strong>
+    </div>
+
+    <div class="word-display">
+        {{ prikazana_rec }}
+    </div>
+
+    {% if poruka %}
+    <div style="margin-bottom: 15px; color: #ffe600; font-weight: bold; font-size: 0.9rem;">{{ poruka }}</div>
+    {% endif %}
+
+    {% if status == 'u_toku' %}
+    <form action="/" method="POST" style="margin-bottom: 20px;">
+        <input type="text" name="slovo" class="letter-input" maxlength="1" autofocus autocomplete="off" required>
+        <button type="submit" style="width: auto; padding: 12px 20px; display: inline-block;">POGODI 🎯</button>
+    </form>
+    {% elif status == 'pobeda' %}
+    <a href="/nova-rec"><button style="background: #00f0ff; color: #000;">SLEDEĆA REČ (+20p) ➡️</button></a>
+    {% else %}
+    <form action="/" method="POST">
+        <input type="hidden" name="akcija" value="nova_igra">
+        <button type="submit">PROBAJ PONOVO 🔄</button>
+    </form>
+    {% endif %}
+
+    <div style="font-size: 0.8rem; color: #717798; margin-top: 10px;">
+        Odigrana slova: {{ pogodjena_slova | join(', ') if pogodjena_slova else '/' }}
+    </div>
+
+    <div class="ref-box">
+        <h3>🎁 POZOVI PRIJATELJE I ZARADI!</h3>
+        <p style="font-size: 0.75rem; color: #a0a5c0; margin-bottom: 8px;">
+            Pošalji svoj link prijatelju. Kada se registruje, **dobijaš 1.000 poena (10 RSD)**!
+        </p>
+        <input type="text" class="ref-input" value="{{ ref_link }}" readonly onclick="this.select(); document.execCommand('copy'); alert('Link kopiran u clipboard!');">
+    </div>
+</div>
+{% endblock %}

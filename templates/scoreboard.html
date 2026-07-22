@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="game-card">
+    <h1>RANG LISTA 🏆</h1>
+    <table class="score-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Igrač</th>
+                <th>Poeni</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for igrac in igraci %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ igrac.username }}</td>
+                <td>{{ igrac.high_score }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">Nema igrača na rang listi.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
